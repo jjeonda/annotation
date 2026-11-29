@@ -38,8 +38,8 @@ const CONFIG = {
   wedding: {
     date: "2026-12-27",
     time: "18:00",
-    venue: "워커힐 모에기",
-    hall: "식당 룸",
+    venue: "워커힐",
+    // hall: "식당 룸",
     address: "서울특별시 광진구 워커힐로 177 비스타워커힐 서울 1층",
     tel: "02-2022-0222"
   },
@@ -48,7 +48,7 @@ const CONFIG = {
   greeting: {
     title: "We Are Married",
     content: "저희 두사람,\n 부부가 되었습니다.\n\n \
-              많은 분들을 모시고 기쁜 소식을 전하고 싶었지만,\n 별도의 예식 없이\n 조용히 새로운 시작을 하게 되었습니다.\n\n \
+              많은 분들을 모시고 기쁜 소식을 전하고 싶었지만,\n 가족 예식으로\n 조용히 새로운 시작을 하려 합니다.\n\n \
               직접 인사드리지 못하는 아쉬움,\n 너그러운 마음으로 이해해 주시고\n 저희의 앞날을 축복해 주세요."
   },
 
@@ -61,10 +61,10 @@ const CONFIG = {
   },
 
   // ── 오시는 길 ──
-  mapLinks: {
-    kakao: "https://place.map.kakao.com/261929556",
-    naver: "https://naver.me/x5GorXdz"
-  },
+  // mapLinks: {
+  //   kakao: "https://place.map.kakao.com/261929556",
+  //   naver: "https://naver.me/x5GorXdz"
+  // },
 
   // ── 마음 전하실 곳 ──
   // accounts: {

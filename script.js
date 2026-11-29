@@ -659,7 +659,7 @@
 
     // Init sections that don't depend on image detection
     initPhotoModal();
-    initLocation();
+    // initLocation();
     // initAccounts();
     initFooter();
     initScrollAnimations();
