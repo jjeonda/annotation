@@ -37,7 +37,7 @@ const CONFIG = {
 
   wedding: {
     date: "2026-12-27",
-    time: "18:00",
+    // time: "18:00",
     venue: "워커힐",
     // hall: "식당 룸",
     address: "서울특별시 광진구 워커힐로 177 비스타워커힐 서울 1층",
