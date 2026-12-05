@@ -13,23 +13,30 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-  function formatDate(dateStr, timeStr) {
-    const d = new Date(`${dateStr}T${timeStr}:00`);
-    const days = ['일', '월', '화', '수', '목', '금', '토'];
-    const year = d.getFullYear();
-    const month = d.getMonth() + 1;
-    const date = d.getDate();
-    const day = days[d.getDay()];
-    const hours = d.getHours();
-    const minutes = d.getMinutes();
-    const period = hours < 12 ? '오전' : '오후';
-    const h12 = hours % 12 || 12;
-    const minuteStr = minutes > 0 ? ` ${minutes}분` : '';
-    return `${year}년 ${month}월 ${date}일 ${day}요일 ${period} ${h12}시${minuteStr}`;
-  }
+  // function formatDate(dateStr, timeStr) {
+  //   const d = new Date(`${dateStr}T${timeStr}:00`);
+  //   const days = ['일', '월', '화', '수', '목', '금', '토'];
+  //   const year = d.getFullYear();
+  //   const month = d.getMonth() + 1;
+  //   const date = d.getDate();
+  //   const day = days[d.getDay()];
+  //   const hours = d.getHours();
+  //   const minutes = d.getMinutes();
+  //   const period = hours < 12 ? '오전' : '오후';
+  //   const h12 = hours % 12 || 12;
+  //   const minuteStr = minutes > 0 ? ` ${minutes}분` : '';
+  //   return `${year}년 ${month}월 ${date}일 ${day}요일 ${period} ${h12}시${minuteStr}`;
+  // }
+
+  function formatDate(dateStr) {
+  const d = new Date(`${dateStr}T00:00:00`);
+  const days = ['일', '월', '화', '수', '목', '금', '토'];
+  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`;
+}
 
   function getWeddingDateTime() {
-    return new Date(`${CONFIG.wedding.date}T${CONFIG.wedding.time}:00`);
+    // return new Date(`${CONFIG.wedding.date}T${CONFIG.wedding.time}:00`);
+    return new Date(`${CONFIG.wedding.date}T${CONFIG.wedding.time || '00:00'}:00`);
   }
 
   /* ═══════════════════════════════════════════
@@ -193,7 +200,8 @@
   function initHero() {
     $('#heroPhoto').src = 'images/hero/1.jpg';
     $('#heroNames').textContent = `${CONFIG.groom.name}  ·  ${CONFIG.bride.name}`;
-    $('#heroDate').textContent = formatDate(CONFIG.wedding.date, CONFIG.wedding.time);
+    // $('#heroDate').textContent = formatDate(CONFIG.wedding.date, CONFIG.wedding.time);
+    $('#heroDate').textContent = formatDate(CONFIG.wedding.date);
     $('#heroVenue').textContent = CONFIG.wedding.venue;
   }
 
@@ -202,7 +210,8 @@
      ═══════════════════════════════════════════ */
 
   function initCountdown() {
-    const target = getWeddingDateTime();
+    // const target = getWeddingDateTime();
+    const target = new Date(`${CONFIG.wedding.date}T00:00:00`);
 
     function update() {
       const now = new Date();
@@ -215,7 +224,8 @@
         $('#countHours').textContent = '0';
         $('#countMinutes').textContent = '0';
         $('#countSeconds').textContent = '0';
-        labelEl.textContent = '결혼식이 시작되었습니다';
+        // labelEl.textContent = '결혼식이 시작되었습니다';
+        labelEl.textContent = '오늘입니다';
         return;
       }
 
